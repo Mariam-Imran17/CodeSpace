@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSpace | CS Student Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><span class="brand-mark">&lt;/&gt;</span><span>CodeSpace</span></div>
+      <div class="profile-mini">
+        <div class="avatar">MI</div>
+        <div><strong>Maryam Imran</strong><small>Computer Science · Semester 5</small></div>
+      </div>
+      <p class="nav-label"><b>WORKSPACE</b></p>
+      <nav class="nav-menu">
+        <button class="nav-link active" data-page="overview"><span>▦</span> Overview</button>
+        <button class="nav-link" data-page="timetable"><span>▦</span> Weekly timetable</button>
+        <button class="nav-link" data-page="assignments"><span>▤</span> Assignments & deadlines</button>
+        <button class="nav-link" data-page="coding"><span>&lt;/&gt;</span> Coding streak</button>
+        <button class="nav-link" data-page="dsa"><span>⌘</span> DSA tracker</button>
+        <button class="nav-link" data-page="preparation"><span>◷</span> Self preparation</button>
+        <button class="nav-link" data-page="todo"><span>☑</span> To-do list</button>
+        <button class="nav-link" data-page="goals"><span>✧</span> Weekly goals</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span>✦</span><p>Little progress every day adds up to big results.</p></div>
+        <button class="nav-link" data-page="settings"><span>⚙</span> Settings</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="crumb">Overview</strong></div>
+        <div class="top-actions"><span class="date-pill" id="todayDate"></span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">MI</div></div>
+      </header>
+
+      <section class="page active" id="page-overview">
+        <div class="welcome-row">
+          <div><p class="eyebrow">YOUR PERSONAL STUDY SPACE</p><h1>Hello, Maryam <span>✦</span></h1><p class="subheading">Ready to make today count? One focused step at a time.</p></div>
+          <div class="quote-chip">“Code. Learn. Grow.” <span>♡</span></div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card pink"><div class="stat-top"><span>Coding streak</span><span class="stat-icon">🔥</span></div><strong id="streakStat">5 days</strong><small>Keep your momentum going</small></article>
+          <article class="stat-card lilac"><div class="stat-top"><span>DSA progress</span><span class="stat-icon">⌘</span></div><strong id="dsaStat">12 / 30</strong><small>Topics completed</small><div class="mini-track"><i id="dsaMini" style="width:40%"></i></div></article>
+          <article class="stat-card peach"><div class="stat-top"><span>Assignments</span><span class="stat-icon">▤</span></div><strong id="assignmentStat">3 active</strong><small>Stay ahead of deadlines</small></article>
+          <article class="stat-card green"><div class="stat-top"><span>Weekly focus</span><span class="stat-icon">◷</span></div><strong>8.5 hrs</strong><small>Study time this week</small></article>
+        </div>
+
+        <div class="dashboard-grid">
+          <article class="panel timetable-preview">
+            <div class="panel-heading"><div><p class="eyebrow">PLAN YOUR WEEK</p><h2>Weekly timetable</h2></div><button class="text-link" data-go="timetable">View full timetable →</button></div>
+            <div class="week-strip" id="weekStrip"></div>
+            <div class="schedule-list" id="todaySchedule"></div>
+          </article>
+          <article class="panel progress-panel">
+            <div class="panel-heading"><div><p class="eyebrow">YOUR LEARNING</p><h2>Self-preparation</h2></div><button class="more-btn" data-go="preparation">•••</button></div>
+            <div id="overviewSkills"></div>
+            <button class="soft-button full" data-go="preparation">Open preparation tracker</button>
+          </article>
+          <article class="panel assignments-preview">
+            <div class="panel-heading"><div><p class="eyebrow">DON'T MISS A DATE</p><h2>Upcoming deadlines</h2></div><button class="text-link" data-go="assignments">See all →</button></div>
+            <div id="overviewAssignments"></div>
+          </article>
+          <article class="panel todo-preview">
+            <div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>Today's to-do</h2></div><button class="text-link" data-go="todo">View all →</button></div>
+            <div id="overviewTodos"></div>
+          </article>
+        </div>
+        <div class="bottom-banner"><div><p class="eyebrow">A NOTE FOR YOU</p><h2>Small steps, big achievements.</h2><p>Show up for your goals today. Your future self will thank you.</p></div><div class="banner-symbol">&lt;/&gt;</div></div>
+      </section>
+
+      <section class="page" id="page-timetable">
+        <div class="page-heading"><div><p class="eyebrow">PLAN WITH PURPOSE</p><h1>Weekly timetable</h1><p class="subheading">Organize classes, coding practice and personal study time.</p></div><button class="primary-button" id="addScheduleBtn">＋ Add time slot</button></div>
+        <article class="panel">
+          <div class="table-wrap"><table><thead><tr><th>Day</th><th>Time</th><th>Subject / activity</th><th>Type</th><th></th></tr></thead><tbody id="scheduleTable"></tbody></table></div>
+        </article>
+        <p class="helper-text">Tip: Add your university classes and your own preparation sessions in the same timetable.</p>
+      </section>
+
+      <section class="page" id="page-assignments">
+        <div class="page-heading"><div><p class="eyebrow">SUBMIT WITH CONFIDENCE</p><h1>Assignments & deadlines</h1><p class="subheading">Keep every task visible and every due date under control.</p></div><button class="primary-button" id="addAssignmentBtn">＋ Add assignment</button></div>
+        <div class="stats-grid compact-stats"><article class="stat-card pink"><span>Active</span><strong id="activeAssignments">3</strong></article><article class="stat-card lilac"><span>Completed</span><strong id="completedAssignments">1</strong></article><article class="stat-card peach"><span>Due soon</span><strong id="dueSoon">1</strong></article></div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR COURSEWORK</p><h2>All assignments</h2></div></div><div id="assignmentList" class="assignment-list"></div></article>
+      </section>
+
+      <section class="page" id="page-coding">
+        <div class="page-heading"><div><p class="eyebrow">BUILD THE HABIT</p><h1>Coding streak</h1><p class="subheading">Consistency matters more than long, irregular sessions.</p></div><button class="primary-button" id="logCodingBtn">＋ Log today's coding</button></div>
+        <div class="coding-hero panel"><div><p class="eyebrow">CURRENT STREAK</p><div class="streak-number"><span>🔥</span><strong id="codingStreak">5</strong><small>days</small></div><p class="subheading">You're building a strong habit. Keep going!</p></div><div class="streak-calendar" id="streakCalendar"></div></div>
+        <div class="two-column"><article class="panel"><p class="eyebrow">LANGUAGES</p><h2>Practice overview</h2><div id="codingLanguages"></div></article><article class="panel"><p class="eyebrow">THIS WEEK</p><h2>Coding focus</h2><div class="focus-number">6.5 <small>hours</small></div><p class="muted">Try to code for at least 30 minutes each day.</p><div class="progress-track"><i style="width:72%"></i></div></article></div>
+      </section>
+
+      <section class="page" id="page-dsa">
+        <div class="page-heading"><div><p class="eyebrow">THINK. SOLVE. REPEAT.</p><h1>DSA tracker</h1><p class="subheading">Track your data structures and algorithms learning journey.</p></div><button class="primary-button" id="addDsaBtn">＋ Add topic</button></div>
+        <article class="panel dsa-summary"><div><p class="eyebrow">OVERALL PROGRESS</p><h2><span id="dsaCount">12</span> of <span id="dsaTotal">30</span> topics completed</h2><div class="progress-track wide"><i id="dsaProgressBar" style="width:40%"></i></div></div><div class="dsa-percent" id="dsaPercent">40%</div></article>
+        <div class="topic-grid" id="dsaTopics"></div>
+      </section>
+
+      <section class="page" id="page-preparation">
+        <div class="page-heading"><div><p class="eyebrow">LEARN AT YOUR OWN PACE</p><h1>Self-preparation</h1><p class="subheading">Your independent learning progress, beyond university classes.</p></div><button class="primary-button" id="addSkillBtn">＋ Add subject</button></div>
+        <div class="skill-grid" id="skillGrid"></div>
+      </section>
+
+      <section class="page" id="page-todo">
+        <div class="page-heading"><div><p class="eyebrow">CLEAR YOUR MIND</p><h1>To-do checklist</h1><p class="subheading">Turn your plans into small, achievable actions.</p></div></div>
+        <article class="panel todo-panel"><form id="todoForm" class="inline-form"><input id="todoInput" placeholder="Add a task (e.g. Revise database notes)" required><button class="primary-button">Add task</button></form><div class="todo-filter"><span id="todoCount">0 tasks left</span><button class="text-link" id="clearCompleted">Clear completed</button></div><div id="todoList"></div></article>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="page-heading"><div><p class="eyebrow">MAKE THIS WEEK COUNT</p><h1>Weekly goals</h1><p class="subheading">Choose meaningful targets and celebrate your progress.</p></div><button class="primary-button" id="addGoalBtn">＋ Add goal</button></div>
+        <article class="panel"><div class="panel-heading"><div><p class="eyebrow">YOUR TARGETS</p><h2>Goals for this week</h2></div><span class="goal-count" id="goalCount">0 completed</span></div><div id="goalList" class="goal-list"></div></article>
+        <div class="bottom-banner motivation"><div><p class="eyebrow">WEEKLY MOTIVATION</p><h2>“Great things are done by a series of small things brought together.”</h2><p>Keep learning. Keep building. Keep believing in yourself.</p></div><div class="banner-symbol">✦</div></div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h1>Settings</h1><p class="subheading">Personalize your student workspace.</p></div></div>
+        <article class="panel settings-panel"><label>Student name<input id="nameSetting" value="Maryam Imran"></label><label>Degree / program<input value="Computer Science"></label><label>Current semester<input value="Semester 5"></label><button class="primary-button" id="saveSettings">Save profile</button><p class="muted">Your dashboard data is saved in this browser using local storage.</p></article>
+      </section>
+
+      <footer class="footer">Made for focused minds <span>♡</span> · CodeSpace Student Dashboard</footer>
+    </main>
+  </div>
+
+  <dialog id="itemDialog">
+    <form method="dialog" id="dialogForm">
+      <div class="dialog-head"><h2 id="dialogTitle">Add item</h2><button class="close-dialog" value="cancel" aria-label="Close">×</button></div>
+      <div id="dialogFields"></div>
+      <div class="dialog-actions"><button class="soft-button" value="cancel">Cancel</button><button class="primary-button" id="dialogSave" value="default">Save</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast"></div>
+  <script src="script2.js"></script>
+</body>
+</html>
