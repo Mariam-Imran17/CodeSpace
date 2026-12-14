@@ -125,6 +125,11 @@ function toast(message) {
    SIDEBAR PAGE NAVIGATION
 ================================= */
 
+// Mobile menu button - sidebar open / close
+$("menuBtn").addEventListener("click", () => {
+  $("sidebar").classList.toggle("open");
+});
+
 const pageNames = {
   overview:"Overview",
   timetable:"Weekly timetable",
